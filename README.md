@@ -20,6 +20,7 @@ Year           | Language | Thoughts
 [2023](./2023) | [Julia](https://julialang.org/) |
 [2024](./2024) | [PostScript](https://en.wikipedia.org/wiki/PostScript) and a little [Go](https://go.dev) for complicated puzzles |
 [2025](./2025) | Glue languages that might already be installed on your system: [AWK](https://en.wikipedia.org/wiki/AWK), [dc](https://en.wikipedia.org/wiki/Dc_(computer_program)), [gvpr (Graphviz)](https://graphviz.org/docs/cli/gvpr/), [Jsonnet](https://jsonnet.org/), [jq](https://jqlang.org/), [Lua](https://lua.org/about.html), [sed](https://en.wikipedia.org/wiki/Sed), [SQL/MM](https://en.wikipedia.org/wiki/Simple_Features#Spatial), [zsh](https://en.wikipedia.org/wiki/Z_shell); plus [Go](https://go.dev/) and [Ruby](https://ruby-lang.org/) to explore some puzzles | [Blog post](https://flwyd.dreamwidth.org/417936.html)
+[2026](./2026) | [Array languages](https://en.wikipedia.org/wiki/Array_programming): [R](https://en.wikipedia.org/wiki/R_(programming_language)), [Ivy](https://pkg.go.dev/robpike.io/ivy), [APL](https://en.wikipedia.org/wiki/APL_(programming_language)), [BQN](https://mlochbaum.github.io/BQN/), etc. |
 
 When solving Advent puzzles as they come out, I also post code and commentary to
 u/adventofcode Solutions Megathreads on Reddit.
