@@ -20,7 +20,7 @@ ext=${solution:e}
 typeset -A names
 # Language names which aren't the file extension in title case
 names=(
-  awk AWK exs Elixir jl Julia jq jq kt Kotlin
+  apl APL awk AWK bqn BQN exs Elixir jl Julia jq jq kt Kotlin
   pl Perl ps PostScript py Python rb Ruby rs Rust
   sql SQL zsh 'Z shell')
 langname=${names[$ext]-${(C)ext}}
