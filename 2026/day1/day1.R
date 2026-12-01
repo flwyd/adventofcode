@@ -12,11 +12,11 @@
 # the three numbers which occur least frequently.
 
 part1 <- function(lines) {
-  prod(as.integer(names(sort(table(lines), decreasing=TRUE))[1:3]))
+  table(lines) |> sort() |> names() |> tail(3) |> as.integer() |> prod()
 }
 
 part2 <- function(lines) {
-  prod(as.integer(names(sort(table(lines), decreasing=FALSE))[1:3]))
+  table(lines) |> sort() |> names() |> head(3) |> as.integer() |> prod()
 }
 
 DAY_NAME <- "day1"
