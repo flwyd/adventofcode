@@ -7,8 +7,10 @@
 # Advent of Code runner functions for R.
 
 read_expected <- function(fname) {
-  df <- as.data.frame(strsplit(readLines(fname), ":"))
+  # length assignment and NA replacement because split on "part2:" is length 1
+  df <- as.data.frame(lapply(strsplit(readLines(fname), ":"), `length<-`, 2))
   names(df) <- df[1, ]
+  df[is.na(df)] <- ""
   as.list(lapply(df[-1, ], trimws))
 }
 
