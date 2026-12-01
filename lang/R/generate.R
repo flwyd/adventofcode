@@ -22,10 +22,12 @@ template_script <- function(daynum, year, copyyear) {
 # Read the puzzle at https://adventofcode.com/__YEAR__/day/__DAY__
 
 part1 <- function(lines) {
+  # nums <- as.integer(lines)
   "TODO"
 }
 
 part2 <- function(lines) {
+  # nums <- as.integer(lines)
   "TODO"
 }
 
