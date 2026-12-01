@@ -1,4 +1,7 @@
 .cookie-jar
+.apl.history
+.RData
+.Rhistory
 bin/
 out/
 puzzle/
