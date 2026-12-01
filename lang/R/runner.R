@@ -28,7 +28,7 @@ run_part <- function(part, lines, expected, fname, verbose = FALSE) {
     outcome <- list(part = name, got = answer, want = expected)
     log.line(outcome_message(outcome))
     # TODO better duration formatting
-    time <- format(difftime(finished, started, units = "secs"))
+    time <- format_duration(difftime(finished, started, units = "secs"))
     log.line(name, "took", time, "on", fname)
     log.line(paste(rep("=", 40), collapse = ""))
   }
@@ -84,6 +84,18 @@ outcome_message <- function(outcome) {
   } else {
     sprintf("❌ %s got %s, want %s",
             ansi_colored("FAILURE", "30;101"), outcome$got, outcome$want)
+  }
+}
+
+format_duration <- function(secs) {
+  if (secs > 60) {
+    sprintf("%d:%02d", ceiling(secs / 60), ceiling(secs) %% 60)
+  } else if (secs > 1) {
+    sprintf("%.3fs", secs)
+  } else if (secs > .001) {
+    sprintf("%dms", ceiling(secs * 1000))
+  } else {
+    sprintf("%dμs", ceiling(secs * 1000000))
   }
 }
 
