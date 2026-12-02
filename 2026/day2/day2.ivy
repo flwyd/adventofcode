@@ -1,0 +1,32 @@
+# Copyright 2026 Trevor Stone
+#
+# Use of this source code is governed by an MIT-style
+# license that can be found in the LICENSE file or at
+# https://opensource.org/licenses/MIT.
+
+# Advent of Code 2026 day 2
+# Read the puzzle at https://adventofcode.com/2026/day/2
+# 
+# Input is a series of colors in `roygbv` indicating "move from the current
+# color to the next."  Movement from `r` to `v` takes 5 steps, `r` to `r takes
+# 6 steps; you start on red.  The answer to part 1 is the total number of steps
+# traveled.  In part 2, rearrange the input to travel the most possible steps.
+#
+# NOTE: Ivy (and APL) apply reduction to an array right-to-left, so the
+# accumulator term of `walk` is on the right.  This will surprise people used to
+# functional methods on iterators, which generally go left-to-right.
+# For the true functional programming fans, it's fold-right.
+
+DAYNAME = 'day2'
+
+op part1 lines = solve parse@ 'r',lines[1]
+
+op part2 lines = nums = parse@ 'r',lines[1]; solve nums[down (nums - 2) mod 7]
+
+op from steps to = (((to - from) - 1) mod 6) + 1
+
+op to walk cur = cur + (cur mod 6) steps to
+
+op solve nums = (walk/ flip nums) - 1
+
+op parse color = where color iota 'roygbv'
