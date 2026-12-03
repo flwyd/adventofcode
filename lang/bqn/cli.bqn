@@ -14,6 +14,6 @@ ParseArgv ← {𝕊 argv:
     verbose ⇐ ∨´ v_index
     # File operations treat paths as relative to the script calling them, so
     # make absolute.  TODO don't do this for absolute paths.
-    files ⇐ (<•wdpath) ∾¨ (¬ v_index) / argv
+    files ⇐ •file.RealPath¨ (<•wdpath) ∾¨ (¬ v_index) / argv
   }
 }

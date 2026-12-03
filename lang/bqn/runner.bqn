@@ -15,7 +15,7 @@ RunFile ← {𝕊 fname:
   lines ← •file.Lines fname
   exp ← ReadExpected fname
   ∧´ lines⊸RunPart¨ {{ function ⇐ (𝕩-1) ⊑ day.part1‿day.part2
-    expected ⇐ (𝕩-1) ⊑ exp ⋄ num ⇐ 𝕩 ⋄ dayname ⇐ day.dayname
+    expected ⇐ (𝕩-1) ⊑ exp, num ⇐ 𝕩, dayname ⇐ day.dayname
     filename ⇐ •wdpath strings.TrimPrefix fname
   }}¨ 1‿2
 }
@@ -42,31 +42,24 @@ ReadExpected ← {𝕊 txtname:
   ⟩
 }
 
-Outcome ← {got 𝕊 want:
-  (got ≢ want) ⊑ ⟨
-    ⟨1, "✅"∾("102"Colored"SUCCESS")∾" got " ∾ got⟩
-    (got ≢ "TODO") ⊑ ⟨
-      ⟨1, "❗"∾("106"Colored"TODO")∾" implement it"∾(("" ≢ want) ⊑ ⟨"",", want "∾want⟩)⟩
-      (want ≢ "") ⊑ ⟨
-        ⟨1, "❗"∾("103"Colored"UNKNOWN")∾" got " ∾ got⟩
-        ⟨0, "❗"∾("101"Colored"FAILURE")∾" got " ∾ got ∾ ", want " ∾ want⟩
-      ⟩
-    ⟩
-  ⟩
+Outcome ← {
+got 𝕊 want: got ≡ want? ⟨1, "✅ "∾("102"Colored"SUCCESS")∾" got " ∾ got⟩ ;
+"TODO" 𝕊 "": ⟨1, "❗ "∾("106"Colored"TODO")∾" implement it"⟩ ;
+"TODO" 𝕊 want: ⟨1, "❗ "∾("106"Colored"TODO")∾" implement it"∾", want "∾want⟩ ;
+got 𝕊 "": ⟨1, "❗ "∾("103"Colored"UNKNOWN")∾" got " ∾ got⟩ ;
+got 𝕊 want: ⟨0, "❗ "∾("101"Colored"FAILURE")∾" got " ∾ got ∾ ", want " ∾ want⟩
 }
 
 Colored ← {color 𝕊 text: "[30;"∾color∾"m"∾text∾"[0m"}
 
-FormatDuration ← {𝕊 secs:
-  (secs < 60) ⊑ ⟨
-    (•Fmt ⌊secs÷60)∾":"∾(((60|secs) > 10) ⊑ "0"‿"")∾•Fmt 60|⌊secs
-    (secs < 1) ⊑ ⟨
-      (•Fmt (⌈secs×1000)÷1000)∾"s"
-      (secs < 0.001) ⊑ ⟨(•Fmt ⌈secs×1000)∾"ms", (•Fmt ⌈secs×1_000_000)∾"μs"⟩
-    ⟩
-  ⟩
+FormatDuration ← {
+𝕊 sec: sec > 60? (•Fmt ⌊sec÷60)∾":"∾(((60|sec) > 10) ⊑ "0"‿"")∾•Fmt 60|⌊sec ;
+𝕊 sec: sec > 1? (•Fmt (⌈sec×1000)÷1000)∾"s" ;
+𝕊 sec: sec > 0.001? (•Fmt ⌈sec×1000)∾"ms" ;
+𝕊 sec: (•Fmt ⌈sec×1_000_000)∾"μs"
 }
 
 MaybeLog ← {𝕊 msg: verbose ◶ ⟨⊣, •Out⟩ msg}
 
+# TODO use stdin if files is empty
 •Exit ¬ ×´ RunFile¨ files
