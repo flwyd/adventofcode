@@ -24,7 +24,7 @@ op runfile fname =
   p1end = sys 'sec'
   print 'part1:' p1
   maybelog (text p1) outcome exp[1]
-  maybelog ('part1 took %s on', fname) text formatduration p1end - p1start
+  maybelog ('part1 took %s on ', fname) text formatduration p1end - p1start
   maybelog 40 rho '='
   maybelog 'Running' DAYNAME 'part 2 on' fname ('(%d lines)' text rho lines)
   p2start = sys 'sec'
@@ -32,7 +32,7 @@ op runfile fname =
   p2end = sys 'sec'
   print 'part2:' p2
   maybelog (text p2) outcome exp[2]
-  maybelog ('part2 took %s on', fname) text formatduration p2end - p2start
+  maybelog ('part2 took %s on ', fname) text formatduration p2end - p2start
   maybelog 40 rho '='
   1
 
@@ -41,7 +41,7 @@ op expectedfor infile =
   expfile = (:if '.txt' === -4 take infile; (-4 drop infile); :else; infile; :end) , '.expected'
   lineserr = trap sys 'read' expfile
   :if count lineserr[1] == 2
-    ' ' trimprefix@ (mix ':' strsplit@ lineserr[1])[;2]
+    ' ' trim@ (mix ':' strsplit@ lineserr[1] @, ' ')[;2]
   :else
     '' ''
   :end
@@ -50,9 +50,9 @@ op got outcome want =
   :if got === want
     '✅ \x1b[30;102mSUCCESS\x1b[0m got ', got
   :elif (got === 'TODO') and want === ''
-    '❗ \x1b[30;106mTODO\x1b[0m'
+    '❗ \x1b[30;106mTODO\x1b[0m implement it'
   :elif got === 'TODO'
-    '❗ \x1b[30;106mTODO\x1b[0m want ', want
+    '❗ \x1b[30;106mTODO\x1b[0m  implement it, want ', want
   :elif want === ''
     '❓ \x1b[30;103mUNKNOWN\x1b[0m got ', got
   :else
@@ -61,7 +61,7 @@ op got outcome want =
 
 op formatduration secs =
   :if secs > 60
-    ('%d' text ceil secs / 60), '%02d' text ceil secs mod 60
+    ('%d' text ceil secs / 60), ':%02d' text ceil secs mod 60
   :elif secs > 1
     '%.3fs' text secs
   :elif secs > 1/1000

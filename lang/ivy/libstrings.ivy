@@ -16,7 +16,15 @@ op diag a = dim=rho a[1]; (,a)[1+(dim+1)* -1+iota dim]
 # issue#205 need element-wise each
 op delim strsplit str = (not delim iota str) part str
 
+# s trim x returns x with s removed from both the beginning and end.
+op s trim x = s trimprefix s trimsuffix x
+
 # trimprefix returns x with prefix pfx removed, or x unchanged if it does not
 # start with pfx.
 op pfx trimprefix x =
   :if pfx == (count pfx) take x; (count pfx) drop x; :else; x; :end
+
+# trimsuffix returns x with suffix sfx removed, or x unchanged if it does not
+# end with sfx.
+op sfx trimsuffix x =
+  :if sfx == (- count sfx) take x; (- count sfx) drop x; :else; x; :end
