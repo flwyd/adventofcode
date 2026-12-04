@@ -20,15 +20,12 @@ run_part <- function(part, lines, expected, fname, verbose = FALSE) {
     log.line(sprintf("Running %s %s on %s (%d lines):",
                      DAY_NAME, name, fname, length(lines)))
   }
-  started <- Sys.time()
-  answer <- as.character(part(lines))
-  finished <- Sys.time()
+  duration <- system.time(answer <- as.character(part(lines)))[3]
   write(paste(name, answer, sep = ": "), file = stdout())
   if (verbose) {
     outcome <- list(part = name, got = answer, want = expected)
     log.line(outcome_message(outcome))
-    # TODO better duration formatting
-    time <- format_duration(difftime(finished, started, units = "secs"))
+    time <- format_duration(duration)
     log.line(name, "took", time, "on", fname)
     log.line(paste(rep("=", 40), collapse = ""))
   }
