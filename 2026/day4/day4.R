@@ -51,35 +51,16 @@ shortest <- function(pat) {
   for (len in length(alphabet):length(pat)) {
     inst <- pat[1:len]
     filled <- fill_questions(inst, pat)
-    if (length(filled) > 0) {
-      if (matches(filled, pat)) {
-        # cat("matched", paste0(filled, collapse = ""),
-        # "FOR", paste0(pat, collapse=""), "\n")
-        return(len)
-      } else {
-        cat(len, "filled doesn't match pattern", filled, pat, "\n")
-      }
+    if (length(filled) > 0 && matches(filled, pat)) {
+      return(len)
     }
   }
   stop("could not solve", pat, "\n")
 }
 
-simplify <- function(str) {
-  chars <- strsplit(sub("\\?$$", "", str), "")[[1]]
-  nextchar <- 1
-  for (i in seq_along(chars)) {
-    if ("a" <= chars[i] && chars[i] <= "z") {
-      ch <- as.character(nextchar)
-      chars <- replace(chars, which(chars == chars[i]), c(ch))
-      nextchar <- nextchar + 1
-    }
-  }
-  paste0(chars, collapse = "")
-}
-
 part1 <- function(lines) {
   # actual input has a lot of duplicates
-  occurrences <- table(as.character(lapply(lines, simplify)))
+  occurrences <- table(as.character(lines))
   best <- lapply(names(occurrences), \(w)  shortest(strsplit(w, "")[[1]]))
   sum(as.integer(occurrences) * as.integer(best))
 }
