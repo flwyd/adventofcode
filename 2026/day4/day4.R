@@ -22,8 +22,7 @@ matches <- function(inst, pat) {
 }
 
 fill_questions <- function(inst, pat) {
-  questions <- which(inst == "?")
-  if (length(questions) == 0) {
+  if (length(which(inst == "?")) == 0) {
     return(if (matches(inst, pat)) inst else c())
   }
   len <- length(inst)
@@ -60,7 +59,7 @@ shortest <- function(pat) {
 
 part1 <- function(lines) {
   # actual input has a lot of duplicates
-  occurrences <- table(as.character(lines))
+  occurrences <- table(lines)
   best <- lapply(names(occurrences), \(w)  shortest(strsplit(w, "")[[1]]))
   sum(as.integer(occurrences) * as.integer(best))
 }
