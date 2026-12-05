@@ -44,15 +44,16 @@ part2 <- function(lines) {
   words <- strsplit(lines[1], " ")[[1]]
   buttons <- lapply(gsub("[][]", "", words), parse_button)
   reachable <- rep(FALSE, 9999)
+  finished <- rep(FALSE, 9999)
   for (b in buttons) {
     v <- b(0)
     if (v != 0) {
       reachable[v] <- TRUE
     }
   }
-  repeat {
-    changes <- 0
-    for (n in which(reachable)) {
+  while (any(reachable != finished)) {
+    for (n in which(xor(reachable, finished))) {
+      nchanges <- 0
       for (b in buttons) {
         i <- b(n)
         if (i > 9999) {
@@ -60,14 +61,15 @@ part2 <- function(lines) {
         }
         if (i != 0 && !reachable[i]) {
           reachable[i] <- TRUE
-          changes <- changes + 1
+          nchanges <- nchanges + 1
         }
       }
-    }
-    if (changes == 0) {
-      return(sum(which(reachable)))
+      if (nchanges == 0) {
+        finished[n] = TRUE
+      }
     }
   }
+  sum(which(reachable))
 }
 
 parse_button <- function(b) {
