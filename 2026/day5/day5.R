@@ -23,58 +23,71 @@
 part1 <- function(lines) {
   words <- strsplit(lines[1], " ")[[1]]
   buttons <- lapply(gsub("[][]", "", words), parse_button)
-  reachable <- list("0" = TRUE)
-  for (step in 1:3) {
-    for (n in names(reachable)) {
+  reachable <- rep(FALSE, 9999)
+  for (b in buttons) {
+    v <- b(0)
+    if (v != 0) {
+      reachable[as.integer(v)] <- TRUE
+    }
+  }
+  for (step in 2:3) {
+    for (n in which(reachable)) {
       for (b in buttons) {
-        reachable[[b(n)]] <- TRUE
+        reachable[b(n)] <- TRUE
       }
     }
   }
-  names(reachable) |> as.integer() |> sum()
+  sum(which(reachable))
 }
 
 part2 <- function(lines) {
   words <- strsplit(lines[1], " ")[[1]]
   buttons <- lapply(gsub("[][]", "", words), parse_button)
-  reachable <- list("0" = TRUE)
+  reachable <- rep(FALSE, 9999)
+  for (b in buttons) {
+    v <- b(0)
+    if (v != 0) {
+      reachable[v] <- TRUE
+    }
+  }
   repeat {
     changes <- 0
-    for (n in names(reachable)) {
+    for (n in which(reachable)) {
       for (b in buttons) {
-        v <- b(n)
-        if (nchar(v) > 4) {
+        i <- b(n)
+        if (i > 9999) {
           next
         }
-        if (is.null(reachable[[v]])) {
-          reachable[[v]] <- TRUE
+        if (i != 0 && !reachable[i]) {
+          reachable[i] <- TRUE
           changes <- changes + 1
         }
       }
     }
     if (changes == 0) {
-      return(names(reachable) |> as.integer() |> sum())
+      return(sum(which(reachable)))
     }
   }
 }
 
 parse_button <- function(b) {
   if (b == "oct") {
-    format.octmode
+    \(i) as.integer(format.octmode(i))
   } else if (b == "bksp") {
-    \(s) if (nchar(s) == 1) "0" else substr(s, 1, nchar(s) - 1)
+    \(i) floor(i / 10)
   } else if (startsWith(b, "*")) {
     digit <- as.integer(substr(b, 2, 3))
-    \(s) as.character(as.integer(s) * digit)
+    \(i) i * digit
   } else if (startsWith(b, "/")) {
     digit <- as.integer(substr(b, 2, 3))
-    \(s) as.character(floor(as.integer(s) / digit))
+    \(i) floor(i / digit)
   } else if (grepl("->", b)) {
     from <- as.integer(substr(b, 1, 1))
     to <- as.integer(substr(b, 4, 4))
-    \(s) gsub(from, to, s)
+    \(i) as.integer(gsub(from, to, as.character(i)))
   } else {
-    \(s) if (s == 0) b else paste0(s, b)
+    digit <- as.integer(b)
+    \(i) i * 10 + digit
   }
 }
 
