@@ -60,13 +60,12 @@ shortest <- function(pat) {
 part1 <- function(lines) {
   # actual input has a lot of duplicates
   occurrences <- table(lines)
-  best <- lapply(names(occurrences), \(w)  shortest(strsplit(w, "")[[1]]))
+  best <- lapply(names(occurrences), \(w)  shortest(unlist(strsplit(w, ""))))
   sum(as.integer(occurrences) * as.integer(best))
 }
 
 part2 <- function(lines) {
-  long <- strsplit(paste0(lines, collapse = ""), "")[[1]]
-  shortest(long)
+  shortest(unlist(strsplit(paste0(lines, collapse = ""), "")))
 }
 
 DAY_NAME <- "day4"

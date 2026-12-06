@@ -12,7 +12,7 @@
 # 30 seconds to run on the 4055-line input file.
 
 simplify <- function(str) {
-  chars <- strsplit(sub("\\?$$", "", str), "")[[1]]
+  chars <- strsplit(sub("\\?$$", "", str), "") |> unlist()
   nextchar <- 1
   for (i in seq_along(chars)) {
     if ("a" <= chars[i] && chars[i] <= "z") {
@@ -102,14 +102,14 @@ permutations <- function(x) {
 part1 <- function(lines) {
   # actual input has a lot of duplicates
   occurrences <- table(as.character(lapply(lines, simplify)))
-  best <- lapply(names(occurrences), \(w) shortest(strsplit(w, "")[[1]]))
+  best <- lapply(names(occurrences), \(w) shortest(unlist(strsplit(w, ""))))
   sum(as.integer(occurrences) * as.integer(best))
 }
 
 part2 <- function(lines) {
   # this takes a really long time even on even the example
   # long <- simplify(paste0(lines, collapse = ""))
-  # shortest(strsplit(long, "")[[1]])
+  # shortest(unlist(strsplit(long, "")))
   "TODO"
 }
 

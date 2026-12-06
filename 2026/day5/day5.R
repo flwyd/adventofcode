@@ -21,7 +21,7 @@
 # which can be input with an unlimited number of button presses.
 
 part1 <- function(lines) {
-  words <- strsplit(lines[1], " ")[[1]]
+  words <- strsplit(lines[1], " ") |> unlist()
   buttons <- lapply(gsub("[][]", "", words), parse_button)
   reachable <- rep(FALSE, 9999)
   for (b in buttons) {
@@ -41,7 +41,7 @@ part1 <- function(lines) {
 }
 
 part2 <- function(lines) {
-  words <- strsplit(lines[1], " ")[[1]]
+  words <- strsplit(lines[1], " ") |> unlist()
   buttons <- lapply(gsub("[][]", "", words), parse_button)
   reachable <- rep(FALSE, 9999)
   finished <- rep(FALSE, 9999)
