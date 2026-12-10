@@ -20,7 +20,7 @@ run_part <- function(part, lines, expected, fname, verbose = FALSE) {
     log.line(sprintf("Running %s %s on %s (%d lines):",
                      DAY_NAME, name, fname, length(lines)))
   }
-  duration <- system.time(answer <- as.character(part(lines)))[3]
+  duration <- system.time(answer <- as.character(part(lines)))[["elapsed"]]
   write(paste(name, answer, sep = ": "), file = stdout())
   if (verbose) {
     outcome <- list(part = name, got = answer, want = expected)
