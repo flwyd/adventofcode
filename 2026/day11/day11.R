@@ -82,7 +82,7 @@ part2 <- function(lines) {
       acc <- new
     }
   }
-  cat("accumulator size", dim(acc), "\n")
+  # cat("accumulator size", dim(acc), "\n")
   sum(apply(acc, 1, \(r) abs(r[2] - r[1]) + 1))
 }
 
