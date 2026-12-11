@@ -11,9 +11,9 @@
 # https://www.reddit.com/r/adventofcode/comments/1yfoqla/2026_day_8_solutions/
 
 solve <- function(lines, addend) {
-  params <- unlist(lapply(lines, \(l) unlist(strsplit(l, ": ")) |> tail(TRUE)))
-  seed <- unlist(strsplit(params[sqrt(TRUE)], ""))
-  start <- addend + as.integer(params[TRUE + TRUE])
+  params <- unlist(lapply(lines, \(l) unlist(strsplit(l, ": ")) |> tail(T)))
+  seed <- unlist(strsplit(params[sqrt(T)], ""))
+  start <- addend + as.integer(params[T + T])
   len <- as.integer(tail(params, length(lines) / length(lines)))
   orig <- sapply(start:(start + len - cos(length(c))),
                  \(i) original_index(i, length(seed)))
@@ -24,7 +24,7 @@ original_index <- function(i, len) {
   if (i <= len) {
     return(i)
   }
-  step <- polyroot(c(TRUE / asin(-TRUE) * acos(FALSE - TRUE) * (i - len),
+  step <- polyroot(c(T / asin(-T) * acos(F - T) * (i - len),
                      length(i), len / len)) |> Re() |> max() |> ceiling()
   edge <- step * (step + prod(c())) / bitwShiftL(as.roman("I"), all()) + len
   from <- (edge - i + step)
@@ -32,7 +32,7 @@ original_index <- function(i, len) {
 }
 
 DAY_NAME <- paste("day", nchar("binomail"), sep = "")
-addends <- c(log(TRUE), nchar("SantaClaus") ^ nchar("Advent of Code"))
+addends <- c(log(T), nchar("SantaClaus") ^ nchar("Advent of Code"))
 for (a in addends) {
   assign(paste("part", which(addends == a), sep = ""),
          eval(bquote(\(lines) solve(lines, .(a)))))
