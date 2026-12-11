@@ -6,15 +6,21 @@
 
 # Advent of Code 2026 day 11
 # Read the puzzle at https://adventofcode.com/2026/day/11
+#
+# Input is instructions to a very simple computer with one accumulator register
+# and two instructions with two modifiers.  Each instruction either adds to the
+# accumulator or subtracts the accumulator from a number, and an optional
+# modifier only applies the instruction if the current accumulator is greater
+# or less than some value.  In part 1, start the accumulator at 2026 and give
+# the final value.  In part 2, count all the possible initial values that can
+# result in an accumulator value of 2026.  (This number is very large, but lots
+# of the possible values are in sequence.)
 
 options(scipen = 64)
 part1 <- function(lines) {
   acc <- 2026
   for (line in lines) {
     words <- unlist(strsplit(line, " "))
-    # cat(acc, "$", words, "\n")
-    # print(words)
-    # print(acc)
     if (length(words) == 9) {
       cond <- as.double(words[9])
       if (words[8] == "<" && acc >= cond) {
@@ -59,7 +65,6 @@ part2 <- function(lines) {
       }
       acc <- rbind(acc, new)
       acc <- acc[order(acc[, 1]), , drop = FALSE]
-      # print(acc)
       merged <- acc[1, , drop = FALSE]
       if (nrow(acc) > 2) {
         for (i in 2:nrow(acc)) {
@@ -73,22 +78,15 @@ part2 <- function(lines) {
         }
         acc <- merged
       }
-      # f <- if (words[8] == "<") \(x) max( else \(x) x > cond
-      # acc <- c(acc[which(!f(acc))], new[which(f(new))])
     } else {
       acc <- new
     }
-    # cat(sum(apply(acc, 1, \(r) abs(r[2] - r[1]) + 1)), "$", words, "\n")
-    # print(acc)
-    # if (length(acc) < 200) {
-    #   print(sort(acc))
-    # }
-    # cat(acc, "$", words, "\n")
   }
   cat("accumulator size", dim(acc), "\n")
   sum(apply(acc, 1, \(r) abs(r[2] - r[1]) + 1))
 }
 
+# Useful for exploring a small program, runs out of memory quickly.
 part2expanding <- function(lines) {
   acc <- c(2026)
   for (line in rev(lines)) {
