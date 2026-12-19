@@ -1,0 +1,55 @@
+#!/bin/zsh
+# Copyright 2026 Trevor Stone
+#
+# Use of this source code is governed by an MIT-style
+# license that can be found in the LICENSE file or at
+# https://opensource.org/licenses/MIT.
+
+# Advent of Code 2026 day 7
+# Read the puzzle at https://adventofcode.com/2026/day/7
+#
+# Input gives locations of 2D points ("A is at 10606,13707"), offsets
+# ("B is +17,-161 from A"), and midpoints ("D is between E and B").
+# Part 1 output is the comma-separated computed location of "SHOVEL".
+# In part 2, the output is for the "X" node, but there are multiple constraints
+# per node making it much harder to transform the input to a Jsonnet program
+# which just spits out the answer.
+
+source ${0:a:h:h:h}/lang/zsh/runner.zsh
+((VERBOSE=0))
+if [[ $1 == "-v" ]]; then
+  ((VERBOSE=1))
+  shift
+fi
+DAY=day7
+
+function solve {
+  local inputfile=$1
+  # Several sed expressions to make Jsonnet program, example:
+  # std.join(",", std.map(std.toString, {
+  #   A: [10606, 13707],
+  #   B: [self.A[0]++17, self.A[1]+-161],
+  #   C: [self.D[0]+-91, self.D[1]++60],
+  #   E: [10379, 13888],
+  #   G: [self.H[0]++0, self.H[1]+-0],
+  #   SHOVEL: [(self.F[0]+self.C[0])/2, (self.F[1]+self.C[1])/2],
+  #   F: [9960, 13817],
+  #   D: [(self.E[0]+self.B[0])/2, (self.E[1]+self.B[1])/2],
+  # }.SHOVEL))
+  start='1i\
+std.join(",", std.map(std.toString, {'
+  at='s/^\([A-Z]*\) is at \([0-9]*\),\([0-9]*\)/  \1: [\2, \3],/'
+  from='s/^\([A-Z]*\) is \([+-][0-9]*\),\([+-][0-9]*\) from \([A-Z]*\)/  \1: [self.\4[0]+\2, self.\4[1]+\3],/'
+  between='s/^\([A-Z]*\) is between \([A-Z]*\) and \([A-Z]*\)/  \1: [(self.\2[0]+self.\3[0])\/2, (self.\2[1]+self.\3[1])\/2],/'
+  end='$a\
+}.SHOVEL))'
+  uniques=$(cut -f 1 -d' ' $inputfile | sort | uniq -u)
+  grepargs=($(sed -e 's/^/-e ^/' <<< $uniques))
+  PART1=$(grep -w $grepargs $inputfile \
+    | sed -e $start -e $at -e $from -e $between -e $end \
+    | jsonnet -S -)
+  PART2=TODO
+}
+
+runner_solve_files $@
+exit $(($FAILURES > 0))
