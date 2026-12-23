@@ -75,7 +75,7 @@ shortest_path_all <- function(srcs, grid) {
       n <- move(cur, DIRECTIONS[d, ], grid)
       cost <- nchar(path) + 1 + max(apply(n, 1, \(r) shortests[rbind(r)]))
       nkey <- position_key(n)
-      if (rlang::env_get(seen, nkey, cost + 1) > cost) {
+      if (env_get(seen, nkey, cost + 1) > cost) {
         assign(nkey, cost, envir = seen)
         mincost <- min(cost, mincost)
         if (length(pq) < cost) {
@@ -134,6 +134,11 @@ parse_regions <- function(lines) {
   regions <- split(lines[!empty], cs[!empty])
   lapply(regions,
          \(r) matrix(unlist(strsplit(r, "")), nrow = length(r), byrow = TRUE))
+}
+
+env_get <- function(env, name, default) {
+  val <- env[[name]]
+  if (is.null(val)) default else val
 }
 
 DAY_NAME <- "day10"
