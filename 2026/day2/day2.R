@@ -13,7 +13,7 @@
 # traveled.  In part 2, rearrange the input to travel the most possible steps.
 
 part1 <- function(lines) {
-  Reduce(walk, (parseinput(lines[1])), 1) - 1
+  Reduce(walk, parseinput(lines[1]), 1) - 1
 }
 
 part2 <- function(lines) {
@@ -27,7 +27,7 @@ walk <- function(cur, to) cur + steps(cur %% 6, to)
 
 colors <- unlist(strsplit("roygbv", ""))
 parseinput <- function(line) {
-  lapply(strsplit(line, ""), \(x) unlist(match(x, colors)))
+  unlist(lapply(strsplit(line, ""), \(x) match(x, colors)))
 }
 
 DAY_NAME <- "day2"
