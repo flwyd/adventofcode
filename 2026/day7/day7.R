@@ -115,4 +115,8 @@ parse_point <- function(xcommay) {
   unlist(lapply(strsplit(xcommay, ","), as.integer))
 }
 
+if (!exists("%notin%")) {
+  `%notin%` <- Negate(`%in%`)
+}
+
 DAY_NAME <- "day7"
