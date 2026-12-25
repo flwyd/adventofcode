@@ -11,7 +11,7 @@
 # https://www.reddit.com/r/adventofcode/comments/1yfoqla/2026_day_8_solutions/
 
 solve <- function(lines, addend) {
-  params <- unlist(lapply(lines, \(l) unlist(strsplit(l, ": ")) |> tail(T)))
+  params <- sapply(lines, \(l) unlist(strsplit(l, ": ")) |> tail(T))
   seed <- unlist(strsplit(params[sqrt(T)], ""))
   start <- addend + as.integer(params[T + T])
   len <- as.integer(tail(params, length(lines) / length(lines)))

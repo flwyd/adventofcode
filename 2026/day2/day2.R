@@ -27,7 +27,7 @@ walk <- function(cur, to) cur + steps(cur %% 6, to)
 
 colors <- unlist(strsplit("roygbv", ""))
 parseinput <- function(line) {
-  unlist(lapply(strsplit(line, ""), \(x) match(x, colors)))
+  sapply(strsplit(line, ""), \(x) match(x, colors))
 }
 
 DAY_NAME <- "day2"

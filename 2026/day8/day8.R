@@ -16,7 +16,7 @@
 # characters long, so you obviously have to find a recurrence.
 
 part1 <- function(lines) {
-  params <- unlist(lapply(lines, \(l) unlist(strsplit(l, ": "))[2]))
+  params <- sapply(lines, \(l) unlist(strsplit(l, ": "))[2])
   seed <- unlist(strsplit(params[1], ""))
   start <- as.integer(params[2])
   len <- as.integer(params[3])
@@ -30,7 +30,7 @@ part1 <- function(lines) {
 
 part2 <- function(lines) {
   options(scipen = 999)
-  params <- unlist(lapply(lines, \(l) unlist(strsplit(l, ": "))[2]))
+  params <- sapply(lines, \(l) unlist(strsplit(l, ": "))[2])
   seed <- unlist(strsplit(params[1], ""))
   start <- as.integer(params[2]) + 100000000000000
   len <- as.integer(params[3])

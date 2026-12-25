@@ -112,7 +112,7 @@ parse_expressions <- function(lines) {
 }
 
 parse_point <- function(xcommay) {
-  unlist(lapply(strsplit(xcommay, ","), as.integer))
+  sapply(strsplit(xcommay, ","), as.integer)
 }
 
 if (!exists("%notin%")) {
